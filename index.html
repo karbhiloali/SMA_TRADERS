@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMA Traders</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #000;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: black;
+    border-bottom: 1px solid gold;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: gold;
+    text-shadow: 0 0 10px gold;
+}
+
+/* TOP RIGHT BUTTON */
+.checkout-top {
+    background: gold;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 15px gold;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    color: gold;
+    text-shadow: 0 0 10px gold;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: auto;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* PRODUCT */
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.product {
+    background: #111;
+    border-radius: 20px;
+    padding: 20px;
+    width: 320px;
+    text-align: center;
+    border: 1px solid gold;
+    box-shadow: 0 0 25px rgba(255,215,0,0.4);
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px gold;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.price {
+    font-size: 26px;
+    margin: 15px 0;
+    color: gold;
+}
+
+button {
+    background: gold;
+    border: none;
+    padding: 12px 25px;
+    color: black;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 0 10px gold;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+/* CART */
+.cart {
+    position: fixed;
+    right: 20px;
+    top: 120px;
+    background: #111;
+    padding: 20px;
+    border-radius: 15px;
+    width: 260px;
+    border: 1px solid gold;
+}
+
+.cart h3 {
+    margin-top: 0;
+    color: gold;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    border-top: 1px solid gold;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">SMA TRADERS ✨</div>
+    <div>
+        <span class="checkout-top" onclick="checkout()">Checkout 🛒</span>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h2>Unlock Your Potential 📚</h2>
+    <p>
+        Imagine having the power to transform your mindset, improve your knowledge,
+        and stay ahead of everyone else. This exclusive 10-books bundle is not just books —
+        it's your shortcut to success, confidence, and growth.
+        <br><br>
+        📖 Learn faster. Think smarter. Win bigger.
+    </p>
+</div>
+
+<!-- PRODUCT -->
+<div class="container">
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Books">
+        <h3>10 Books Premium Bundle</h3>
+        <p>
+            ✔ Handpicked for success <br>
+            ✔ Improve mindset & skills <br>
+            ✔ Perfect for students & hustlers
+        </p>
+        <div class="price">Rs. 2,299</div>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+</div>
+
+<!-- CART -->
+<div class="cart">
+    <h3>🛒 Your Cart</h3>
+    <p id="cart-items">No items yet</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>© 2026 SMA Traders</p>
+    <p>
+        <a href="https://instagram.com/smatraderss" target="_blank" style="color:gold;">Instagram</a> |
+        <a href="https://wa.me/923218706969" target="_blank" style="color:gold;">WhatsApp</a>
+    </p>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart() {
+    cart.push("10 Books Premium Bundle");
+    document.getElementById("cart-items").innerText = cart.join(", ");
+}
+
+function checkout() {
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let message = "I want to order: " + cart.join(", ");
+    let url = "https://wa.me/923218706969?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
